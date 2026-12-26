@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Result</title>
+</head>
+<body>
+    <h2>Exam Result</h2>
+    
+    <!-- Jinja2 Variable Output -->
+    <p>Your Score: <strong>{{ marks }}</strong></p>
+    <p>Status: <strong>{{ status }}</strong></p>
+
+    <!-- Jinja2 Conditional Logic -->
+    {% if marks >= 50 %}
+        <p style="color: green;">Congratulations! You cleared the exam.</p>
+    {% else %}
+        <p style="color: red;">Better luck next time.</p>
+    {% endif %}
+
+    <!-- Dynamic URL Building inside Jinja2 Template -->
+    <hr>
+    <p>Test other scores:</p>
+    <a href="{{ url_for('results', marks=85) }}">Check Score 85</a> | 
+    <a href="{{ url_for('results', marks=35) }}">Check Score 35</a>
+</body>
+</html>

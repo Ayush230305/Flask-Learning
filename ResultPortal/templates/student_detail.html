@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Report Card - {{ student.name }}{% endblock %}
+
+{% block content %}
+<h2>Report Card: {{ student.name }} (Roll #{{ roll_no }})</h2>
+<p>Result Status: <span class="{{ status|lower }}">{{ status }}</span> | Grade: <strong>{{ grade }}</strong></p>
+
+<table>
+    <tr><th>Subject</th><th>Marks Obtained</th><th>Max Marks</th></tr>
+    <tr><td>Mathematics</td><td>{{ student.math }}</td><td>100</td></tr>
+    <tr><td>Science</td><td>{{ student.science }}</td><td>100</td></tr>
+    <tr><td>English</td><td>{{ student.english }}</td><td>100</td></tr>
+    <tr><th>Total</th><th>{{ total }} ({{ percentage }}%)</th><th>300</th></tr>
+</table>
+
+<br>
+<a href="{{ url_for('dashboard', filter_type='all') }}">← Back to Dashboard</a>
+{% endblock %}

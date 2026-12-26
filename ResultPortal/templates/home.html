@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Add Student Marks{% endblock %}
+
+{% block content %}
+<h2>Enter Student Marks</h2>
+<form action="{{ url_for('home') }}" method="POST">
+    <label>Roll Number</label>
+    <input type="number" name="roll_no" placeholder="e.g. 103" required>
+
+    <label>Full Name</label>
+    <input type="text" name="name" placeholder="e.g. Rohan Kumar" required>
+
+    <label>Mathematics (0-100)</label>
+    <input type="number" name="math" min="0" max="100" required>
+
+    <label>Science (0-100)</label>
+    <input type="number" name="science" min="0" max="100" required>
+
+    <label>English (0-100)</label>
+    <input type="number" name="english" min="0" max="100" required>
+
+    <button type="submit">Generate Report Card</button>
+</form>
+{% endblock %}

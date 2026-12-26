@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard ({{ current_filter|upper }}){% endblock %}
+
+{% block content %}
+<h2>Student Results ({{ current_filter|upper }})</h2>
+
+<div class="filters">
+    Filter:
+    <a href="{{ url_for('dashboard', filter_type='all') }}">All</a>
+    <a href="{{ url_for('dashboard', filter_type='pass') }}">Pass Only</a>
+    <a href="{{ url_for('dashboard', filter_type='fail') }}">Fail Only</a>
+</div>
+
+{% if records %}
+<table>
+    <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Percentage</th>
+        <th>Grade</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for r in records %}
+    <tr>
+        <td>{{ r.roll_no }}</td>
+        <td><a href="{{ url_for('student_detail', roll_no=r.roll_no) }}">{{ r.name }}</a></td>
+        <td>{{ r.percentage }}%</td>
+        <td>{{ r.grade }}</td>
+        <td class="{{ r.status|lower }}">{{ r.status }}</td>
+        <td>
+            <form action="{{ url_for('delete_student', roll_no=r.roll_no) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No student records found under this filter.</p>
+{% endif %}
+{% endblock %}
